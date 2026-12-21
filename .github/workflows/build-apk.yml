@@ -17,12 +17,12 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: "temurin"
-          java-version: "17"
+          java-version: "21"
       - run: |
           mkdir -p www
           cp nabd-altarkiz-v13.html www/index.html
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/local-notifications
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6
           npx cap init "Nabd Al-Tarkiz" "com.nabd.altarkiz" --web-dir=www
           npx cap add android
           npx cap sync android
